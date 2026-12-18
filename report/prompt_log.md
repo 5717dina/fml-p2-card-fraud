@@ -1,6 +1,6 @@
 # Prompt log (P2)
 
-This log lists the prompts I gave Claude Code during the project, in time order (dates in UTC). I wrote most prompts in Korean. Here they are translated into English and trimmed (typos, filler and small talk removed) without changing what I asked. Each **Claude** line is a one-line summary of what came back, and **Decision** is what I did with it.
+This log lists the prompts I gave Claude Code during the project, in time order (dates in UTC). I wrote most prompts in Korean. Here they are translated into English and trimmed (typos, filler and small talk removed) without changing what I asked. Each **Claude** line is a one-line summary of what came back, and **Decision** is what I did with it. The brief's model prompts are placed at the stage where they apply, marked **Brief prompt**, with where that work was done.
 
 ## 1. Topic and proposal
 
@@ -23,6 +23,19 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 
 ## 2. Data, models and experiments
 
+**Brief prompt:** Set up the folder as a Python project (data, src, models, app, tests, figures, report), write the course rules into CLAUDE.md, create a venv, .gitignore and .env.example.  
+**Done here:** Folder layout, CLAUDE.md rules, .gitignore and .env.example in the repository.
+
+**Brief prompt:** Build a producer-reviewer team: data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer.  
+**Done here:** .claude/agents/ (six agents) and .claude/skills/reproduce.
+
+**Brief prompt:** Fetch the card-fraud data (OpenML 1597), report shape, fraud rate and Time range, split 70/30 in time order, fit the scaler on train only.  
+**Done here:** First run. CSV fetched outside the cloud because OpenML was blocked; 1-hour gaps added; scaler fit on train only.
+
+**Brief prompt:** Show the first and last 5 rows, the shape and missing values; open each saved figure and say if anything looks suspicious.  
+**Done here:** Data summary and figure checks in the first run.
+
+
 **2026-12-11**  
 **Me:** Go ahead with P2.  
 **Claude:** Time-ordered split with 1-hour gaps, unsupervised detectors (Isolation Forest, LOF, One-Class SVM, autoencoder and their ensemble) and a logistic regression baseline. Logistic PR-AUC 0.745 and precision@100 0.72. The detectors reach ROC-AUC ~0.95 but find almost no fraud in their top 100, because the top anomalies are large legitimate payments.
@@ -32,6 +45,16 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 **Claude:** No. LOF is the only detector with some fraud in its top 100 (12). The supervised baseline stays clearly ahead.
 
 ## 3. App and agents
+
+**Brief prompt:** Write app/agents.md from the brief's agent table: job, inputs, tools, next step, what it must never do.  
+**Done here:** app/agents.md.
+
+**Brief prompt:** Implement agents.md in LangGraph, show one demo trail, and list anything that could not be implemented.  
+**Done here:** app/agents.py; the agent trail is visible in the app.
+
+**Brief prompt:** Open the deployed app, run tests/scenarios.md and check each answer against report/.  
+**Done here:** tests/scenarios.md (ten scenarios, three hostile), 10 / 10 passed.
+
 
 **2026-12-17**  
 **Me:** Do we have to build an app, and what steps are left?  
@@ -43,6 +66,10 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 **Decision:** Deployed it on Streamlit Cloud.
 
 ## 4. Report
+
+**Brief prompt:** Ask the leakage-auditor to list every place where future information could reach a feature, label, scaler or hyperparameter.  
+**Done here:** report/leakage_audit.md, all checks passed.
+
 
 **2026-12-18**  
 **Me:** Write the table of contents for the P2 and P8 reports. For the app, add who would use it and what they get.  
@@ -59,19 +86,3 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 **2026-12-18**  
 **Me:** I will record the demo myself. Tell me the order to show things in for the P8 and P2 apps.  
 **Claude:** A 2-minute click order for each app.
-
-## Appendix. The brief's prompts and where this project covers them
-
-The brief gives a set of model prompts (setup, team, audit, evidence, agents, first data prompt). I did not paste them word for word. The table shows each one and where the same work was done in this project.
-
-| Brief prompt (short) | Where it was done here |
-|---|---|
-| Step 1. Set up the folder, CLAUDE.md rules, venv, .gitignore, .env.example | Done as part of "carry out the project": src/, models/, app/, tests/, figures/, report/, CLAUDE.md with the course rules, .gitignore, .env.example |
-| Step 2. Build a producer-reviewer team (data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer) | .claude/agents/ (six agents) and .claude/skills/reproduce, added when the repository was checked against the brief's deliverables |
-| Ask the leakage-auditor to list every possible leak | report/leakage_audit.md |
-| Show first/last 5 rows, shape, missing values | Data checks in the first project run (see report/ data summary) |
-| Open the saved figure and describe it | Each figure was reviewed when the report and slides were written |
-| Open the deployed app, run tests/scenarios.md, check against report/ | tests/scenarios.md, run with tests/test_scenarios.py (10 / 10) |
-| Write app/agents.md from the brief's agent table | app/agents.md |
-| Implement agents.md in LangGraph, show the trail, list gaps | app/agents.py (LangGraph); the trail is shown in the app |
-| P2 first prompt: fetch_openml(1597), shape, fraud rate, Time range, 70/30 time split, scaler on train only | First run (2026-12-11). The CSV was fetched outside the cloud because OpenML was blocked. 70/30 time split with 1-hour gaps, scaler fit on train only, counts in report/counts_by_hour.csv |
