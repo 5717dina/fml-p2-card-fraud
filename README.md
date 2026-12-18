@@ -2,7 +2,7 @@
 
 Financial Machine Learning (QRM3007.01-00) final project.
 
-**Live app:** (Streamlit Community Cloud URL, added after deployment)
+**Live app:** https://fml-p2-card-fraud-zhwsbhwufimelqy9ht8bzw.streamlit.app
 
 Question: when the investigation team can review only 100 alerts a day, do anomaly detectors trained without labels
 (and their ensemble) catch more card fraud than classic rules, and how far are they from a supervised model?
