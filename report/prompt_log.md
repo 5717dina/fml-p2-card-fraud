@@ -59,3 +59,19 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 **2026-12-18**  
 **Me:** I will record the demo myself. Tell me the order to show things in for the P8 and P2 apps.  
 **Claude:** A 2-minute click order for each app.
+
+## Appendix. The brief's prompts and where this project covers them
+
+The brief gives a set of model prompts (setup, team, audit, evidence, agents, first data prompt). I did not paste them word for word. The table shows each one and where the same work was done in this project.
+
+| Brief prompt (short) | Where it was done here |
+|---|---|
+| Step 1. Set up the folder, CLAUDE.md rules, venv, .gitignore, .env.example | Done as part of "carry out the project": src/, models/, app/, tests/, figures/, report/, CLAUDE.md with the course rules, .gitignore, .env.example |
+| Step 2. Build a producer-reviewer team (data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer) | .claude/agents/ (six agents) and .claude/skills/reproduce, added when the repository was checked against the brief's deliverables |
+| Ask the leakage-auditor to list every possible leak | report/leakage_audit.md |
+| Show first/last 5 rows, shape, missing values | Data checks in the first project run (see report/ data summary) |
+| Open the saved figure and describe it | Each figure was reviewed when the report and slides were written |
+| Open the deployed app, run tests/scenarios.md, check against report/ | tests/scenarios.md, run with tests/test_scenarios.py (10 / 10) |
+| Write app/agents.md from the brief's agent table | app/agents.md |
+| Implement agents.md in LangGraph, show the trail, list gaps | app/agents.py (LangGraph); the trail is shown in the app |
+| P2 first prompt: fetch_openml(1597), shape, fraud rate, Time range, 70/30 time split, scaler on train only | First run (2026-12-11). The CSV was fetched outside the cloud because OpenML was blocked. 70/30 time split with 1-hour gaps, scaler fit on train only, counts in report/counts_by_hour.csv |
