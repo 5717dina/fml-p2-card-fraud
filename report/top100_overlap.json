@@ -1,0 +1,19 @@
+{
+ "pairs": {
+  "LOF | One-Class SVM": 0.46,
+  "LOF | Isolation Forest": 0.418,
+  "LOF | Autoencoder": 0.351,
+  "One-Class SVM | Isolation Forest": 0.653,
+  "One-Class SVM | Autoencoder": 0.389,
+  "Isolation Forest | Autoencoder": 0.379
+ },
+ "frauds_caught_top100": {
+  "LOF": 12,
+  "One-Class SVM": 0,
+  "Isolation Forest": 0,
+  "Autoencoder": 0
+ },
+ "frauds_caught_union_of_4": 12,
+ "frauds_caught_ensemble_top100": 0,
+ "test_frauds": 98
+}

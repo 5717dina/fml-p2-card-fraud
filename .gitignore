@@ -1,0 +1,5 @@
+.env
+data/*.gz
+data/*.parquet
+__pycache__/
+*.pyc

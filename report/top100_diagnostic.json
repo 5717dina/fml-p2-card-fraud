@@ -1,0 +1,41 @@
+{
+ "train_amount_p99": 1031.83,
+ "test_amount_median": 19.99,
+ "test_fraud_amount_median": 4.9350000000000005,
+ "LOF": {
+  "top100_frauds": 12,
+  "top100_amount_median": 154.72,
+  "top100_share_amount_above_train_p99": 0.33,
+  "rank_of_first_fraud": 43
+ },
+ "One-Class SVM": {
+  "top100_frauds": 0,
+  "top100_amount_median": 425.0,
+  "top100_share_amount_above_train_p99": 0.41,
+  "rank_of_first_fraud": 108
+ },
+ "Isolation Forest": {
+  "top100_frauds": 0,
+  "top100_amount_median": 445.73,
+  "top100_share_amount_above_train_p99": 0.43,
+  "rank_of_first_fraud": 111
+ },
+ "Autoencoder": {
+  "top100_frauds": 0,
+  "top100_amount_median": 196.36,
+  "top100_share_amount_above_train_p99": 0.35,
+  "rank_of_first_fraud": 112
+ },
+ "Ensemble C": {
+  "top100_frauds": 0,
+  "top100_amount_median": 498.49,
+  "top100_share_amount_above_train_p99": 0.44,
+  "rank_of_first_fraud": 123
+ },
+ "z-score rule": {
+  "top100_frauds": 0,
+  "top100_amount_median": 208.25,
+  "top100_share_amount_above_train_p99": 0.29,
+  "rank_of_first_fraud": 191
+ }
+}

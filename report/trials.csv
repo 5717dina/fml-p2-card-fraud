@@ -1,0 +1,28 @@
+group,model,params,val_pr_auc,val_p50,seconds
+A,Random alerts,{},0.0011862053721683461,0.0,0.0
+A,z-score rule,{},0.024311923986128477,0.0,0.0
+A,Amount rule,{},0.0015274493113899795,0.0,0.0
+A,Logistic (supervised),"{""C"": 0.01}",0.6460170538945471,0.3,0.4
+A,Logistic (supervised),"{""C"": 0.1}",0.6636501679162533,0.3,0.5
+A,Logistic (supervised),"{""C"": 1.0}",0.6676507827601821,0.3,0.5
+A,Logistic (supervised),"{""C"": 10.0}",0.6697516667990345,0.3,0.4
+B,Isolation Forest,"{""n_estimators"": 100, ""max_samples"": 256}",0.018683767097858784,0.04,0.4
+B,Isolation Forest,"{""n_estimators"": 100, ""max_samples"": 1024}",0.022713372506935548,0.02,0.5
+B,Isolation Forest,"{""n_estimators"": 100, ""max_samples"": 4096}",0.02878710454525115,0.02,0.5
+B,Isolation Forest,"{""n_estimators"": 300, ""max_samples"": 256}",0.021563752518767947,0.02,0.8
+B,Isolation Forest,"{""n_estimators"": 300, ""max_samples"": 1024}",0.023292533774075804,0.02,1.1
+B,Isolation Forest,"{""n_estimators"": 300, ""max_samples"": 4096}",0.027558657390999258,0.02,1.3
+B,LOF,"{""n_neighbors"": 20}",0.058975446748096384,0.08,1.7
+B,LOF,"{""n_neighbors"": 50}",0.10132596024702704,0.16,1.9
+B,LOF,"{""n_neighbors"": 100}",0.0965312296680112,0.16,2.3
+B,One-Class SVM,"{""nu"": 0.01, ""gamma"": ""scale""}",0.03224679948598368,0.0,0.6
+B,One-Class SVM,"{""nu"": 0.01, ""gamma"": 0.01}",0.03063392910282285,0.0,0.3
+B,One-Class SVM,"{""nu"": 0.01, ""gamma"": 0.1}",0.033125588874853604,0.0,2.1
+B,One-Class SVM,"{""nu"": 0.05, ""gamma"": ""scale""}",0.03181448227365698,0.0,0.9
+B,One-Class SVM,"{""nu"": 0.05, ""gamma"": 0.01}",0.02482433082207304,0.0,0.8
+B,One-Class SVM,"{""nu"": 0.05, ""gamma"": 0.1}",0.033133424750001875,0.0,2.1
+B,Autoencoder,"{""bottleneck"": 4, ""epochs"": 10}",0.00936215230443637,0.0,7.0
+B,Autoencoder,"{""bottleneck"": 4, ""epochs"": 30}",0.010526401372271805,0.0,6.7
+B,Autoencoder,"{""bottleneck"": 8, ""epochs"": 10}",0.02175559988414369,0.0,2.6
+B,Autoencoder,"{""bottleneck"": 8, ""epochs"": 30}",0.025281518018340138,0.0,6.7
+C,Ensemble C (mean rank),"{""members"": [""LOF"", ""One-Class SVM"", ""Isolation Forest"", ""Autoencoder""]}",0.04136787240841751,0.0,0.0

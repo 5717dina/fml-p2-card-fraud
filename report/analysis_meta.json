@@ -1,0 +1,10 @@
+{
+ "test_hours": 10.08,
+ "k_day": 42,
+ "test_rows": 77388,
+ "test_frauds": 98,
+ "fraud_rate": 0.0012663462035457694,
+ "best_single_B_on_val": "LOF",
+ "best_single_B_on_test": "Isolation Forest",
+ "review_cost_eur": 5.0
+}

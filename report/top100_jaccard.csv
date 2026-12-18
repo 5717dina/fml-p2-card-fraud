@@ -1,0 +1,5 @@
+,LOF,One-Class SVM,Isolation Forest,Autoencoder
+LOF,1.000,0.460,0.418,0.351
+One-Class SVM,0.460,1.000,0.653,0.389
+Isolation Forest,0.418,0.653,1.000,0.379
+Autoencoder,0.351,0.389,0.379,1.000

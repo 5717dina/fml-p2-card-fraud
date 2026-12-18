@@ -1,0 +1,10 @@
+,val_pr_auc,test_pr_auc
+Random alerts,0.0012,0.0012
+z-score rule,0.0243,0.0372
+Amount rule,0.0015,0.0015
+Logistic (supervised),0.6698,0.7454
+LOF,0.1013,0.0358
+One-Class SVM,0.0331,0.0538
+Isolation Forest,0.0288,0.0653
+Autoencoder,0.0253,0.0515
+Ensemble C,0.0414,0.0420

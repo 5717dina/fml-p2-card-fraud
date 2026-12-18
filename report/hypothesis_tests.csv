@@ -1,0 +1,13 @@
+hypothesis,comparison,metric,diff,ci_lo,ci_hi,share_draws_gt0
+H1,LOF - z-score rule,precision@100,0.1200,0.0400,0.2200,1.0000
+H1,One-Class SVM - z-score rule,precision@100,0.0000,0.0000,0.1000,0.2280
+H1,Isolation Forest - z-score rule,precision@100,0.0000,0.0000,0.1200,0.2910
+H1,Autoencoder - z-score rule,precision@100,0.0000,0.0000,0.0700,0.2450
+H1,Ensemble C - z-score rule,precision@100,0.0000,0.0000,0.0600,0.1860
+H2,Ensemble C - best single B on validation (LOF),PR-AUC,0.0062,-0.0122,0.0174,0.7770
+H2 (ref.),Ensemble C - best single B on test (Isolation Forest),PR-AUC,-0.0233,-0.0575,0.0003,0.0270
+H3,Logistic - LOF,PR-AUC,0.7096,0.5818,0.7937,1.0000
+H3,Logistic - One-Class SVM,PR-AUC,0.6916,0.5740,0.7813,1.0000
+H3,Logistic - Isolation Forest,PR-AUC,0.6802,0.5667,0.7685,1.0000
+H3,Logistic - Autoencoder,PR-AUC,0.6940,0.5821,0.7801,1.0000
+H3,Logistic - Ensemble C,PR-AUC,0.7035,0.5815,0.7911,1.0000

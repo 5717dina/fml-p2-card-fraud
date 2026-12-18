@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+scikit-learn
+scipy
+torch
+matplotlib
+joblib
+streamlit
+langgraph
+anthropic
