@@ -168,6 +168,9 @@ on a card.</p>
         elif status == "error":
             st.markdown(f'<div class="card refuse"><div class="card-top">{chip("Not found", "redfill")}</div>'
                         f'<p>{html.escape(state.get("draft") or "")}</p></div>', unsafe_allow_html=True)
+        elif route == "clarify":
+            st.markdown(f'<div class="card refuse"><div class="card-top">{chip("Needs input", "redfill")}</div>'
+                        f'<p>{html.escape(state.get("draft") or "")}</p></div>', unsafe_allow_html=True)
         elif route == "queue":
             qq = state["queue"]
             st.markdown(f"""<div class="card">

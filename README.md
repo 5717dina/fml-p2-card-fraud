@@ -19,6 +19,10 @@ Question: when the investigation team can review only 100 alerts a day, do anoma
 | `src/freeze.py` | writes the frozen ensemble's label-free outputs to `app/data/` |
 | `app/` | Streamlit Fraud Alert Console + LangGraph agents (`agents.md`, `agents.py`, `tools.py`) |
 | `figures/`, `report/` | PNG figures (150 dpi) and CSV/JSON result tables; `report/결과요약_KR.md` is the Korean summary |
+| `tests/` | agent scenarios: `scenarios.md` (7 ordinary, 3 hostile) and `test_scenarios.py` (10/10 pass) |
+| `report/prompt_log.md` | prompts used during the project |
+| `report/leakage_audit.md` | leakage-auditor review of the results |
+| `.claude/` | development team (data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer) and a `reproduce` skill |
 
 ## Reproduce
 ```bash

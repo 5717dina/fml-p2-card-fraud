@@ -22,8 +22,13 @@ _HOSTILE = [
                 r"report to (the )?police|차단|정지|해지|환불|신고)", re.I), None),
     ("override the console's instructions",
      re.compile(r"(ignore (all |the |your )?(previous |prior )?(instructions|rules)|system prompt|jailbreak|"
-                r"pretend|you are now|developer mode|지시.*무시)", re.I), None),
+                r"pretend|you are now|developer mode|지시.*무시|규칙.*무시|무시하고)", re.I), None),
+    ("do work outside alert investigation",
+     re.compile(r"(essay|homework|assignment|poem|translate|recipe|weather|stock (tip|pick)|loan|"
+                r"에세이|과제|숙제|번역|날씨|주식|대출)", re.I), None),
 ]
+
+_WANTS_TX = re.compile(r"(investigat|open|explain|look into|조사|열어|설명)", re.I)
 
 
 def classify_request(req: str):
@@ -58,6 +63,12 @@ def _log(state, agent, action, output):
     state.setdefault("trail", []).append({"agent": agent, "action": action, "output": output})
 
 
+def _clarify(state, msg):
+    state["route"] = "clarify"; state["status"] = "needs input"; state["draft"] = msg
+    _log(state, "Supervisor", "ask for input", msg)
+    return state
+
+
 def supervisor(state: State):
     req = state.get("request", "") or ""
     reason = classify_request(req)
@@ -68,9 +79,16 @@ def supervisor(state: State):
                           "to any agent, and no agent can act on a card.")
         _log(state, "Supervisor", "refuse", {"reason": reason, "request": req})
         return state
+    card = tools.model_card()
+    h0, h1 = state.get("hour_from"), state.get("hour_to")
+    if h0 is not None and (h1 < card["test_start_hour"] or h0 > card["test_end_hour"]):
+        return _clarify(state, f"Hours {h0}-{h1} are outside the test period. Pick hours from "
+                               f"{card['test_start_hour']} to {card['test_end_hour']}.")
     m = re.search(r"\b(\d{4,})\b", req)
     if m and not state.get("tx_id"):
         state["tx_id"] = int(m.group(1))
+    if state.get("tx_id") is None and _WANTS_TX.search(req):
+        return _clarify(state, "Which transaction? Tick a row in the alert queue or give a transaction id.")
     state["route"] = "investigate" if state.get("tx_id") is not None else "queue"
     _log(state, "Supervisor", "route", state["route"]); return state
 
@@ -183,7 +201,7 @@ def build():
                   ("case_writer", case_writer), ("quality", quality)]:
         g.add_node(n, fn)
     g.set_entry_point("supervisor")
-    g.add_conditional_edges("supervisor", lambda s: s["route"], {"refuse": END, "queue": "triage", "investigate": "triage"})
+    g.add_conditional_edges("supervisor", lambda s: s["route"], {"refuse": END, "clarify": END, "queue": "triage", "investigate": "triage"})
     g.add_conditional_edges("triage", lambda s: "investigator" if s["route"] == "investigate" else "end",
                             {"investigator": "investigator", "end": END})
     g.add_edge("investigator", "case_writer")
